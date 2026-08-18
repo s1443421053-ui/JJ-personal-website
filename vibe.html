@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探索 AI · 水彩卡片系列 — 苏俊杰 JJ</title>
+<meta name="description" content="苏俊杰 JJ 的探索实验：以水彩卡片系列记录一次从命题、风格约束到筛选标准的 AI 协作创作。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="探索实验 · 水彩卡片系列 — 苏俊杰 JJ">
+<meta property="og:description" content="以水彩卡片系列记录一次从命题、风格约束到筛选标准的 AI 协作创作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAEAE5;--card:#F6F6F1;--ink:#17171A;--ink-soft:#34343C;--ink-faint:#62626D;
+  --pink:#FF6B5E;--blue:#4D7CFE;--yellow:#FFC93C;--purple:#8B7CFF;
+  --sans-en:'Space Grotesk','PingFang SC',sans-serif;
+  --sans-cn:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --disp:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;
+  --bd:3px solid var(--ink);--sh:6px 6px 0 var(--ink);--sh-sm:4px 4px 0 var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans-cn);font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 48px}
+  .label{font-family:var(--sans-en);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+mark{padding:.02em .18em;margin:0 .05em;color:#fff;border-radius:6px}
+mark.hl-pink{background:var(--pink)}mark.hl-blue{background:var(--blue)}mark.hl-yellow{background:var(--yellow);color:var(--ink)}
+h1,h2{font-family:var(--sans-cn);font-weight:900;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans-en);font-weight:700;font-size:14px;padding:13px 24px;border-radius:99px;border:var(--bd);box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-dark{background:var(--ink);color:var(--card)}
+.sticker{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans-en);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#fff;border:var(--bd);border-radius:99px;padding:8px 16px;box-shadow:var(--sh-sm)}
+.nav-bar{position:fixed;top:18px;left:0;right:0;z-index:110;padding:0 24px}
+.nav-in{max-width:980px;margin:0 auto;background:var(--card);border:var(--bd);border-radius:99px;box-shadow:var(--sh);height:64px;padding:0 12px 0 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--sans-en);font-weight:700;font-size:17px}
+.logo .lg-mark{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px}
+.page-head{padding:170px 0 60px}
+.page-head h1{font-size:clamp(38px,6vw,72px);line-height:1.25;margin:22px 0 18px}
+  .page-head p{color:var(--ink-soft);font-size:17px;font-weight:500;max-width:56ch}
+  .experiment-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 54px}
+  .experiment-notes div{background:var(--card);border:var(--bd);border-radius:18px;box-shadow:var(--sh-sm);padding:18px}
+  .experiment-notes dt{font-family:var(--sans-en);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .experiment-notes dd{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.65}
+.g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding-bottom:60px}
+.g-grid .g-feat{grid-column:1/-1}
+.g-grid .g-feat img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.g-item{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:6px;cursor:zoom-in;transform:rotate(var(--rot,0deg));transition:transform .2s}
+.g-item:hover{transform:rotate(0deg) scale(1.02)}
+.g-item img{width:100%;border:2px solid var(--ink);border-radius:10px}
+.g-item figcaption{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 2px;font-family:var(--sans-en);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.g-item figcaption i{font-style:normal;color:var(--ink-faint)}
+/* old rules removed */
+.page-foot{padding:50px 0 90px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:var(--bd)}
+#lightbox{position:fixed;inset:0;background:rgba(23,23,26,.88);z-index:200;display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:92%;max-height:88%;border:4px solid var(--card);border-radius:16px;box-shadow:10px 10px 0 rgba(0,0,0,.4)}
+  #lightbox .lb-cap{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--sans-en);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--card);background:var(--ink);border:2px solid var(--card);border-radius:99px;padding:8px 20px}
+  .lb-close{position:fixed;top:24px;right:24px;width:46px;height:46px;border:var(--bd);border-radius:50%;background:var(--card);color:var(--ink);font-size:28px;font-weight:700;cursor:pointer}
+#cursor-orbit{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:rgba(255,207,77,.26);transform:translate(-50%,-50%);pointer-events:none;z-index:9999;mix-blend-mode:multiply;transition:width .18s,height .18s,background .18s,border-radius .18s;will-change:transform}
+#cursor-orbit::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+#cursor-orbit.is-active{width:56px;height:56px;background:var(--yellow);border-radius:14px}
+@media(hover:hover) and (pointer:fine){body{cursor:none}a,button,.g-item{cursor:none}}
+@media(hover:none),(pointer:coarse){#cursor-orbit{display:none}}
+.experiment-notes div:nth-child(1){border-left:8px solid var(--pink);background:#FFF3F0}
+.experiment-notes div:nth-child(2){border-left:8px solid var(--blue);background:#F1F5FF}
+.experiment-notes div:nth-child(3){border-left:8px solid var(--yellow);background:#FFF9E8}
+.experiment-notes div:nth-child(4){border-left:8px solid var(--purple);background:#F1EEFF}
+.g-grid .g-item:nth-child(2){border-left:6px solid var(--blue)}
+.g-grid .g-item:nth-child(3){border-left:6px solid var(--pink)}
+.g-grid .g-item:nth-child(4){border-left:6px solid var(--yellow)}
+.g-grid .g-item:nth-child(5){border-left:6px solid var(--purple)}
+.g-item{transition:transform .25s cubic-bezier(.25,.8,.25,1),box-shadow .25s}
+.g-item:hover{transform:rotate(0deg) scale(1.04)!important;box-shadow:6px 6px 0 var(--ink)}
+.g-feat:hover{transform:scale(1.015)!important}
+.page-head .sticker .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);display:inline-block}
+.page-head h1 mark{display:inline}
+.rv{opacity:0;transform:translateY(30px)}
+  @media(max-width:960px){.wrap{padding:0 24px}.g-grid{grid-template-columns:1fr 1fr;gap:18px}.g-grid .g-feat{grid-column:1/-1}.experiment-notes{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.g-grid{grid-template-columns:1fr;gap:16px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="nav-bar">
+  <div class="nav-in">
+    <a class="logo" href="index.html"><span class="lg-mark">JJ</span>苏俊杰 / JJ</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="page-head">
+    <span class="sticker rv"><span class="dot"></span>Exploration — Archive</span>
+    <h1 class="rv">探索 AI <mark class="hl-pink">/ AI Explorations</mark></h1>
+    <p class="rv">这里记录我正在尝试的工具、媒介与问题，不是职业标签。Vibe Coding 只是其中一个案例：这组水彩卡片从创作命题、风格约束到筛选标准，记录了一次 AI 协作创作的练习。</p>
+  </div>
+  <dl class="experiment-notes rv">
+    <div><dt>创作命题</dt><dd>做一组具有统一气质的水彩风格卡片。</dd></div>
+    <div><dt>风格约束</dt><dd>保持色彩、笔触与画面留白的一致性。</dd></div>
+    <div><dt>筛选标准</dt><dd>只保留情绪、构图和系列感都成立的画面。</dd></div>
+    <div><dt>最终产出</dt><dd>六张精选可作为完整系列浏览的卡片。</dd></div>
+  </dl>
+
+  <div class="g-grid">
+    <figure class="g-item g-feat rv" style="--rot:0deg"><img src="images/vibe-05.jpg" alt="Wings Over Water" loading="lazy"><figcaption><span>Wings Over Water</span><i>AI Gen</i></figcaption></figure>
+    <figure class="g-item rv" style="--rot:-1.0deg"><img src="images/vibe-02.jpg" alt="Harbor City" loading="lazy"><figcaption><span>Harbor City</span><i>AI Gen</i></figcaption></figure>
+    <figure class="g-item rv" style="--rot:0.8deg"><img src="images/vibe-08.jpg" alt="Turquoise Headland" loading="lazy"><figcaption><span>Turquoise Headland</span><i>AI Gen</i></figcaption></figure>
+    <figure class="g-item rv" style="--rot:-0.7deg"><img src="images/vibe-04.jpg" alt="Hilltown View" loading="lazy"><figcaption><span>Hilltown View</span><i>AI Gen</i></figcaption></figure>
+    <figure class="g-item rv" style="--rot:0.6deg"><img src="images/vibe-03.jpg" alt="Shaded Cove" loading="lazy"><figcaption><span>Shaded Cove</span><i>AI Gen</i></figcaption></figure>
+    <figure class="g-item g-feat rv" style="--rot:0deg"><img src="images/vibe-07.jpg" alt="Ember Coast" loading="lazy"><figcaption><span>Ember Coast</span><i>AI Gen</i></figcaption></figure>
+  </div>
+
+  <div class="page-foot rv">
+    <span class="label">© 2026 SU JUNJIE — EXPLORATION ARCHIVE</span>
+    <a class="btn btn-dark" href="index.html#works">← 返回作品列表</a>
+  </div>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" tabindex="-1"><button class="lb-close" type="button" aria-label="关闭图片预览">×</button><img src="" alt="放大图"><span class="lb-cap"></span></div>
+
+<div id="cursor-orbit" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduceMotion){document.querySelectorAll('.rv').forEach(function(el){el.style.opacity='1';el.style.transform='none'})}else{gsap.registerPlugin(ScrollTrigger);document.querySelectorAll('.rv').forEach(function(el,i){gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'},delay:(i%3)*0.08})})}
+var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.lb-cap'),lbClose=lb.querySelector('.lb-close'),lastTrigger=null;
+function openLightbox(trigger){var img=trigger.querySelector('img');lastTrigger=trigger;lbImg.src=img.src;lbImg.alt=img.alt;lbCap.textContent=trigger.querySelector('figcaption span').textContent;lb.classList.add('open');document.body.style.overflow='hidden';lb.focus()}
+function closeLightbox(){lb.classList.remove('open');document.body.style.overflow='';if(lastTrigger){lastTrigger.focus()}}
+document.querySelectorAll('.g-item').forEach(function(item){item.setAttribute('role','button');item.setAttribute('tabindex','0');item.setAttribute('aria-label','查看'+item.querySelector('img').alt);item.addEventListener('click',function(){openLightbox(item)});item.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(item)}})});
+lb.addEventListener('click',function(e){if(e.target===lb){closeLightbox()}});lbClose.addEventListener('click',closeLightbox);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open')){closeLightbox()}});
+var cursor=document.getElementById('cursor-orbit');
+if(cursor&&!reduceMotion&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  window.addEventListener('pointermove',function(e){cursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)'},{passive:true});
+  document.querySelectorAll('a,button,.g-item').forEach(function(el){
+    el.addEventListener('pointerenter',function(){cursor.classList.add('is-active')});
+    el.addEventListener('pointerleave',function(){cursor.classList.remove('is-active')});
+  });
+}
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $failures = [System.Collections.Generic.List[string]]::new()
-$requiredFiles = @('index.html','project-yw.html','vibe.html','404.html','robots.txt','sitemap.xml','favicon.svg','images/jj-portrait.jpg')
+$requiredFiles = @('index.html','project-yw.html','vibe.html','404.html','robots.txt','sitemap.xml','favicon.svg','images/jj-portrait-normalized.jpg')
 
 foreach ($relativePath in $requiredFiles) {
   if (-not (Test-Path -LiteralPath (Join-Path $SiteRoot $relativePath))) {
@@ -14,7 +14,7 @@ foreach ($relativePath in $requiredFiles) {
 }
 
 $index = Get-Content -Raw -LiteralPath (Join-Path $SiteRoot 'index.html')
-foreach ($requiredFragment in @('images/jj-portrait.jpg','探索 AI','更多可能','prefers-reduced-motion','meta name="description"','og:title')) {
+foreach ($requiredFragment in @('images/jj-portrait-normalized.jpg','探索 AI','更多可能','prefers-reduced-motion','meta name="description"','og:title')) {
   if ($index -notlike "*$requiredFragment*") {
     $failures.Add("Homepage missing: $requiredFragment")
   }

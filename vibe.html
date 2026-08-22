@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>探索 AI · 水彩卡片系列 — 苏俊杰 JJ</title>
 <meta name="description" content="苏俊杰 JJ 的探索实验：以水彩卡片系列记录一次从命题、风格约束到筛选标准的 AI 协作创作。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -107,13 +108,31 @@ body.custom-cursor-enabled #cursor-orbit{opacity:.96}
 :root{--paper:#F0F0EB;--card:#FBFBF6;--ink-soft:#4C4C55;--yellow:#F7C840;--blue:#4D74E8;--pink:#F46F65}
 body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-block:clamp(72px,9vw,120px)}.btn{min-height:48px}
 @media(max-width:600px){body{font-size:16px}.wrap{padding-inline:22px}h1{font-size:clamp(38px,11vw,52px);line-height:1.12}}
+html{color-scheme:only light}
+*{-webkit-tap-highlight-color:transparent}
+.ui-icon{display:block;width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:8px}
+.tap-feedback{touch-action:pan-y}
+.g-item{--tap-rest-transform:rotate(var(--rot,0deg));--tap-rest-shadow:3px 3px 0 var(--ink)}
+.g-item.g-feat{--tap-rest-shadow:5px 5px 0 var(--ink)}
+@keyframes tapPulseVibe{
+  0%,100%{transform:var(--tap-rest-transform);box-shadow:var(--tap-rest-shadow)}
+  48%{transform:var(--tap-rest-transform) translate(3px,3px) scale(.995);box-shadow:1px 1px 0 var(--ink)}
+}
+.tap-feedback.tap-pulse{animation:tapPulseVibe .26s cubic-bezier(.22,.8,.26,1)}
+@media(hover:none),(pointer:coarse){
+  .btn:hover{transform:none;box-shadow:var(--sh-sm)}
+  .back:hover{transform:none;box-shadow:none}
+  .g-item:hover,.g-feat:hover{transform:rotate(var(--rot,0deg))!important;box-shadow:3px 3px 0 var(--ink)}
+  .g-item.g-feat:hover{box-shadow:5px 5px 0 var(--ink)}
+}
 </style>
 </head>
 <body>
 <div class="nav-bar">
   <div class="nav-in">
     <a class="logo" href="index.html"><span class="lg-mark">JJ</span>苏俊杰 / JJ</a>
-    <a class="back" href="index.html#works">← 返回作品</a>
+      <a class="back" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品</a>
   </div>
 </div>
 
@@ -141,7 +160,7 @@ body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-bl
 
   <div class="page-foot rv">
     <span class="label">© 2026 SU JUNJIE — EXPLORATION ARCHIVE</span>
-    <a class="btn btn-dark" href="index.html#works">← 返回作品列表</a>
+    <a class="btn btn-dark" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品列表</a>
   </div>
 </main>
 
@@ -172,6 +191,29 @@ if(cursor&&!reduceMotion&&window.matchMedia('(hover:hover) and (pointer:fine)').
   });
   document.body.classList.add('custom-cursor-enabled');
 }
+function bindTapFeedback(selector){
+  if(!matchMedia('(hover:none),(pointer:coarse)').matches)return;
+  document.querySelectorAll(selector).forEach(function(el){el.classList.add('tap-feedback')});
+  var gesture=null;
+  document.addEventListener('pointerdown',function(e){
+    if(!e.isPrimary||e.pointerType==='mouse')return;
+    var target=e.target.closest(selector);
+    if(!target)return;
+    gesture={target:target,id:e.pointerId,x:e.clientX,y:e.clientY,scrollY:window.scrollY,cancelled:false};
+  },{passive:true});
+  document.addEventListener('pointermove',function(e){if(gesture&&e.pointerId===gesture.id&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8)gesture.cancelled=true},{passive:true});
+  document.addEventListener('pointerup',function(e){
+    if(!gesture||e.pointerId!==gesture.id)return;
+    var completed=gesture;gesture=null;
+    if(completed.cancelled||Math.abs(window.scrollY-completed.scrollY)>2)return;
+    completed.target.classList.remove('tap-pulse');void completed.target.offsetWidth;completed.target.classList.add('tap-pulse');
+    var clear=function(){completed.target.classList.remove('tap-pulse')};
+    completed.target.addEventListener('animationend',clear,{once:true});setTimeout(clear,340);
+  },{passive:true});
+  document.addEventListener('pointercancel',function(){gesture=null},{passive:true});
+  addEventListener('scroll',function(){if(gesture)gesture.cancelled=true},{passive:true});
+}
+bindTapFeedback('.g-item');
 </script>
 </body>
 </html>

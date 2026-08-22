@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>义乌数字经济产业社区二期 · 项目案例 — 苏俊杰 JJ</title>
 <meta name="description" content="义乌数字经济产业社区二期：从场地理解、场景策略到方案呈现的项目案例。">
 <meta property="og:title" content="义乌数字经济产业社区二期 · 项目案例 — 苏俊杰 JJ">
@@ -114,6 +115,32 @@ body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-bl
   .hero>.wrap>.media{width:100%;margin:0}
   .hero .media img{aspect-ratio:16/10;object-fit:contain}
 }
+
+html{color-scheme:only light}
+*{-webkit-tap-highlight-color:transparent}
+.ui-icon{display:block;width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:8px}
+.tap-feedback{touch-action:pan-y}
+.media,.briefcard{--tap-rest-shadow:var(--ss)}
+.hero .media{--tap-rest-shadow:7px 7px 0 var(--i)}
+.analysis .media{--tap-rest-shadow:3px 3px 0 rgba(23,23,26,.5)}
+.tcard .media,.fact{--tap-rest-shadow:0 0 0 transparent}
+.detail{--tap-rest-shadow:3px 3px 0 rgba(23,23,26,.72)}
+@keyframes tapPulseProject{
+  0%,100%{transform:translate(0,0);box-shadow:var(--tap-rest-shadow,var(--ss))}
+  48%{transform:translate(3px,3px) scale(.995);box-shadow:1px 1px 0 var(--i)}
+}
+.tap-feedback.tap-pulse{animation:tapPulseProject .26s cubic-bezier(.22,.8,.26,1)}
+@media(hover:none),(pointer:coarse){
+  .back:hover{transform:none;box-shadow:none}
+  .media:hover{transform:none!important;box-shadow:var(--ss)}
+  .hero .media:hover{box-shadow:7px 7px 0 var(--i)}
+  .analysis .media:hover{box-shadow:3px 3px 0 rgba(23,23,26,.5)}
+  .tcard .media:hover{box-shadow:none}
+  .briefcard:hover{transform:none;box-shadow:var(--ss)}
+  .fact:hover{transform:none;box-shadow:none}
+  .detail:hover{transform:none!important;box-shadow:3px 3px 0 rgba(23,23,26,.72)}
+}
 </style>
 </head>
 <body>
@@ -121,7 +148,7 @@ body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-bl
 <div class="navin">
 <a class="brand" href="index.html">
 <i>JJ</i>苏俊杰 / JJ</a>
-<a class="back" href="index.html#works">← 返回作品</a>
+      <a class="back" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品</a>
 </div>
 </nav>
 <main>
@@ -377,7 +404,7 @@ body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-bl
 </main>
 <footer class="wrap foot">
 <p>© 2026 SU JUNJIE — PAST PROJECT CASE 01</p>
-<a class="back" href="index.html#works">← 返回作品列表</a>
+    <a class="back" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品列表</a>
 </footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
 <button class="close lb-close" aria-label="关闭">×</button>
@@ -401,6 +428,32 @@ if(cursor&&!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
      el.addEventListener('pointerleave',function(){cursor.className=''});
    });
    document.body.classList.add('custom-cursor-enabled');
-}</script>
+}
+function bindTapFeedback(selector){
+  if(!matchMedia('(hover:none),(pointer:coarse)').matches)return;
+  document.querySelectorAll(selector).forEach(function(el){el.classList.add('tap-feedback')});
+  var gesture=null;
+  document.addEventListener('pointerdown',function(e){
+    if(!e.isPrimary||e.pointerType==='mouse')return;
+    var target=e.target.closest(selector);
+    if(!target)return;
+    var nested=e.target.closest('a,button,[role="button"]');
+    if(nested&&nested!==target)return;
+    gesture={target:target,id:e.pointerId,x:e.clientX,y:e.clientY,scrollY:scrollY,cancelled:false};
+  },{passive:true});
+  document.addEventListener('pointermove',function(e){if(gesture&&e.pointerId===gesture.id&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8)gesture.cancelled=true},{passive:true});
+  document.addEventListener('pointerup',function(e){
+    if(!gesture||e.pointerId!==gesture.id)return;
+    var completed=gesture;gesture=null;
+    if(completed.cancelled||Math.abs(scrollY-completed.scrollY)>2)return;
+    completed.target.classList.remove('tap-pulse');void completed.target.offsetWidth;completed.target.classList.add('tap-pulse');
+    var clear=function(){completed.target.classList.remove('tap-pulse')};
+    completed.target.addEventListener('animationend',clear,{once:true});setTimeout(clear,340);
+  },{passive:true});
+  document.addEventListener('pointercancel',function(){gesture=null},{passive:true});
+  addEventListener('scroll',function(){if(gesture)gesture.cancelled=true},{passive:true});
+}
+bindTapFeedback('.media,.briefcard,.fact,.detail');
+</script>
 </body>
 </html>

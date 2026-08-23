@@ -19,7 +19,7 @@ section{padding:116px 0}.head{display:grid;grid-template-columns:auto 1fr auto;a
 .concept{padding:126px 0;background:var(--i);color:var(--c);border-top:var(--bd);border-bottom:var(--bd);text-align:center}.concept .ey{color:#bbb}.concept h2{max-width:1060px;margin:20px 0;font-size:clamp(40px,5.8vw,74px);line-height:1.3;letter-spacing:-.04em;white-space:nowrap}.concept p{max-width:760px;color:#e7e7ed;font-size:20px;line-height:1.9;margin:0 auto}.rule{width:96px;height:3px;margin-top:32px;background:var(--y)}
 .timeline{position:relative}.timeline:before{content:'';position:absolute;left:30px;top:30px;bottom:30px;width:3px;background:var(--i)}.titem{position:relative;display:grid;grid-template-columns:80px 1fr;gap:28px;padding-bottom:52px}.titem:last-child{padding:0}.pin{z-index:1;display:grid;place-items:center;width:62px;height:62px;border:var(--bd);border-radius:50%;background:var(--y);box-shadow:var(--ss);font:700 16px var(--en)}.titem:nth-child(2) .pin{background:var(--b);color:#fff}.titem:nth-child(3) .pin{background:var(--r);color:#fff}.titem:nth-child(4) .pin{background:var(--v);color:#fff}.tcard{display:grid;grid-template-columns:.72fr 1.28fr;gap:28px;align-items:center;padding:24px;border:var(--bd);border-radius:24px;background:#fff;box-shadow:var(--ss)}.tcard.flip{grid-template-columns:1.28fr .72fr}.tcard.flip .tcopy{order:2}.tcopy h3{margin:9px 0;font-size:27px}.tcopy p{font-size:17px;color:var(--s);line-height:1.82}.tcard .media{padding:7px;box-shadow:none;border-width:2px}
 .scheme{background:#f8f6ee;border-top:var(--bd)}.feature{display:grid;grid-template-columns:1fr .9fr;gap:28px}.featurecopy{padding:35px;border:var(--bd);border-radius:24px;background:var(--y);box-shadow:var(--sh)}.featurecopy h3{margin:15px 0;font-size:clamp(30px,3.8vw,48px);line-height:1.18}.featurecopy p{font-size:18px;line-height:1.9}.feature>.media img{height:100%}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:36px}.gallery .media:first-child,.gallery .media:nth-child(4){grid-column:1/-1}.gallery .media:first-child img,.gallery .media:nth-child(4) img{aspect-ratio:16/8.1}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.detail{overflow:hidden;border:var(--bd);border-radius:22px;background:#fff;box-shadow:var(--ss);transition:.2s}.detail:hover{transform:translateY(-7px)}.detail img{aspect-ratio:16/9;object-fit:cover;border-bottom:var(--bd)}.detail div{padding:21px}.detail h3{margin:10px 0 6px;font-size:24px}.detail p{font-size:16px;color:var(--s)}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:64px 0 100px;border-top:var(--bd)}.foot p{font:700 12px var(--en);letter-spacing:.12em;color:var(--m)}
-#lb{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:44px;background:rgba(23,23,26,.92);cursor:zoom-out}#lb.open{display:grid}#lb img{max-width:94vw;max-height:86vh;border:4px solid var(--c);border-radius:14px}.close{position:fixed;top:24px;right:24px;width:48px;height:48px;border:var(--bd);border-radius:50%;background:var(--y);font-size:28px;cursor:pointer}#cursor-orbit{position:fixed;left:0;top:0;width:20px;height:20px;border:2px solid var(--y);border-radius:50%;background:var(--i);transform:translate(-50%,-50%);pointer-events:none;z-index:9999;box-shadow:0 0 0 2px rgba(247,247,242,.9),0 4px 12px rgba(23,23,26,.22);opacity:0;transition:width .18s,height .18s,background .18s,border-color .18s,border-radius .18s,opacity .18s;will-change:transform}
+#lb{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:44px;background:rgba(23,23,26,.92);cursor:zoom-out}#lb.open{display:grid}#lb img{width:auto!important;height:auto!important;max-width:94vw;max-height:86vh;aspect-ratio:auto!important;object-fit:contain;border:4px solid var(--c);border-radius:14px}.close{position:fixed;top:24px;right:24px;width:48px;height:48px;border:var(--bd);border-radius:50%;background:var(--y);font-size:28px;cursor:pointer}#cursor-orbit{position:fixed;left:0;top:0;width:20px;height:20px;border:2px solid var(--y);border-radius:50%;background:var(--i);transform:translate(-50%,-50%);pointer-events:none;z-index:9999;box-shadow:0 0 0 2px rgba(247,247,242,.9),0 4px 12px rgba(23,23,26,.22);opacity:0;transition:width .18s,height .18s,background .18s,border-color .18s,border-radius .18s,opacity .18s;will-change:transform}
 #cursor-orbit::after{content:'';position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);color:var(--i);font:700 16px/1 var(--en)}
 #cursor-orbit.is-active{width:42px;height:42px;background:rgba(255,201,60,.82);border-color:var(--i);border-radius:14px;box-shadow:0 0 0 2px rgba(247,247,242,.95),4px 5px 0 rgba(23,23,26,.8)}
 #cursor-orbit.is-link::after{content:'↗';width:auto;height:auto}
@@ -82,6 +82,14 @@ body{line-height:1.76}
 .feature > .media img {
   height: auto;
 }
+.title-line{display:block}
+.title-highlight-line{display:inline-block;line-height:1.1;margin-top:.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(max-width:800px){
+  .hero h1 .title-line{line-height:1.16}
+  .hero h1 .title-highlight-line,
+  .acopy h3 .title-highlight-line{margin-top:.18em}
+  .acopy h3 .title-line{line-height:1.24}
+}
 </style>
 <!-- Umami Analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1ad1a0ea-a327-4373-9ead-723910dc4f2f"></script>
@@ -118,6 +126,10 @@ body{line-height:1.72}p{color:var(--ink-soft);text-align:left}section{padding-bl
 
 html{color-scheme:only light}
 *{-webkit-tap-highlight-color:transparent}
+.responsive-picture{display:block;width:100%;background:linear-gradient(135deg,rgba(255,201,60,.18),rgba(77,124,254,.12))}
+.responsive-image{display:block;transition:opacity .18s ease}
+.responsive-image.image-pending{opacity:.12}
+.responsive-image.image-ready{opacity:1}
 .ui-icon{display:block;width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .back{display:inline-flex;align-items:center;gap:8px}
 .tap-feedback{touch-action:pan-y}
@@ -148,7 +160,7 @@ html{color-scheme:only light}
 <div class="navin">
 <a class="brand" href="index.html">
 <i>JJ</i>苏俊杰 / JJ</a>
-      <a class="back" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品</a>
+      <a class="back" href="index.html#works" data-return-home><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品</a>
 </div>
 </nav>
 <main>
@@ -158,8 +170,9 @@ html{color-scheme:only light}
 <div>
 <span class="tag y">PAST PROJECT · CASE 01</span>
 <h1>
-<small>YIWU · DIGITAL ECONOMY INDUSTRIAL COMMUNITY</small>义乌数字经济产业社区二期<br>
-<mark class="b">景观设计方案</mark>
+<small>YIWU · DIGITAL ECONOMY INDUSTRIAL COMMUNITY</small>
+<span class="title-line">义乌数字经济产业社区二期</span>
+<mark class="b title-highlight-line">景观设计方案</mark>
 </h1>
 </div>
 <span class="tag">2025 · 浙江义乌</span>
@@ -170,7 +183,7 @@ html{color-scheme:only light}
 <span class="tag r">我的角色：方案主创 / 汇报对接</span>
 </div>
 <figure class="media rv" data-lb>
-<img src="images/project/cover.jpg" alt="义乌数字经济产业社区二期封面效果图" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/cover-720.webp"><source type="image/webp" srcset="images/responsive/project/cover-720.webp 720w, images/responsive/project/cover-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 720px"><img class="responsive-image" src="images/project/cover.jpg" data-full-src="images/responsive/project/cover-1200.webp" alt="义乌数字经济产业社区二期封面效果图" loading="eager" fetchpriority="high" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </header>
@@ -216,27 +229,27 @@ html{color-scheme:only light}
 <article class="arow rv">
 <div class="acopy">
 <span class="step">A · SITE CONTEXT</span>
-<h3>产业与生活<br>
-<mark class="y">交织的场地</mark>
+<h3><span class="title-line">产业与生活</span>
+<mark class="y title-highlight-line">交织的场地</mark>
 </h3>
 <p>场地连接办公、居住与城市道路。它既是园区的门面，也是每天被高频经过的日常路径。</p>
 <span class="quote">不是孤立绿地，而是连接器。</span>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/quwei.jpg" alt="项目区位与场地关系分析" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/quwei-720.webp"><source type="image/webp" srcset="images/responsive/project/quwei-720.webp 720w, images/responsive/project/quwei-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/quwei.jpg" data-full-src="images/responsive/project/quwei-1200.webp" alt="项目区位与场地关系分析" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </article>
 <article class="arow rev rv">
 <div class="acopy">
 <span class="step">B · USER PROFILE</span>
-<h3>快节奏人群<br>
-<mark class="b">也需要透气口</mark>
+<h3><span class="title-line">快节奏人群</span>
+<mark class="b title-highlight-line">也需要透气口</mark>
 </h3>
 <p>使用者以年轻的科创办公人群为主。空间不必隆重，但要顺路、好用，能在工作间隙自然发生停留和交流。</p>
 <span class="quote">让“路过”变成“愿意停一下”。</span>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/kequn.jpg" alt="园区客群与需求分析" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/kequn-720.webp"><source type="image/webp" srcset="images/responsive/project/kequn-720.webp 720w, images/responsive/project/kequn-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/kequn.jpg" data-full-src="images/responsive/project/kequn-1200.webp" alt="园区客群与需求分析" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </article>
 </div>
@@ -269,7 +282,7 @@ html{color-scheme:only light}
 <p>以“创想未来、场景社交、数字园区”建立总体方向：空间既有科技园区的秩序，也承接真实的日常互动。</p>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/linian.jpg" alt="设计理念推导图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/linian-720.webp"><source type="image/webp" srcset="images/responsive/project/linian-720.webp 720w, images/responsive/project/linian-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/linian.jpg" data-full-src="images/responsive/project/linian-1200.webp" alt="设计理念推导图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </article>
@@ -282,7 +295,7 @@ html{color-scheme:only light}
 <p>将通行、停留、社交与记忆点拆成可落地的场景类型，再把它们放到最需要发生的空间位置。</p>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/celue.jpg" alt="场景社交策略分析图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/celue-720.webp"><source type="image/webp" srcset="images/responsive/project/celue-720.webp 720w, images/responsive/project/celue-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/celue.jpg" data-full-src="images/responsive/project/celue-1200.webp" alt="场景社交策略分析图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </article>
@@ -295,7 +308,7 @@ html{color-scheme:only light}
 <p>入口、水景、创 E 花园、芯动广场与屋顶花园承担不同使用强度，用动线将多个节点串成连续体验。</p>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/gongneng.jpg" alt="园区功能分区分析图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/gongneng-720.webp"><source type="image/webp" srcset="images/responsive/project/gongneng-720.webp 720w, images/responsive/project/gongneng-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/gongneng.jpg" data-full-src="images/responsive/project/gongneng-1200.webp" alt="园区功能分区分析图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </article>
@@ -308,7 +321,7 @@ html{color-scheme:only light}
 <p>总体平面协调指标、动线与空间关系，让方案既经得起汇报，也能进入后续深化与落地。</p>
 </div>
 <figure class="media" data-lb>
-<img src="images/project/pingmian.jpg" alt="项目总体平面图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/pingmian-720.webp"><source type="image/webp" srcset="images/responsive/project/pingmian-720.webp 720w, images/responsive/project/pingmian-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/pingmian.jpg" data-full-src="images/responsive/project/pingmian-1200.webp" alt="项目总体平面图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </article>
@@ -343,24 +356,24 @@ html{color-scheme:only light}
 </div>
 </article>
 <figure class="media" data-lb>
-<img src="images/project/niaokan.jpg" alt="园区全景鸟瞰效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/niaokan-720.webp"><source type="image/webp" srcset="images/responsive/project/niaokan-720.webp 720w, images/responsive/project/niaokan-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/niaokan.jpg" data-full-src="images/responsive/project/niaokan-1200.webp" alt="园区全景鸟瞰效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 <div class="gallery">
 <figure class="media rv" data-lb>
-<img src="images/project/rukou.jpg" alt="园区主入口效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/rukou-720.webp"><source type="image/webp" srcset="images/responsive/project/rukou-720.webp 720w, images/responsive/project/rukou-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/rukou.jpg" data-full-src="images/responsive/project/rukou-1200.webp" alt="园区主入口效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 <figure class="media rv" data-lb>
-<img src="images/project/shuijing.jpg" alt="主入口水景效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/shuijing-720.webp"><source type="image/webp" srcset="images/responsive/project/shuijing-720.webp 720w, images/responsive/project/shuijing-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/shuijing.jpg" data-full-src="images/responsive/project/shuijing-1200.webp" alt="主入口水景效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 <figure class="media rv" data-lb>
-<img src="images/project/loujian.jpg" alt="楼间休闲空间效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/loujian-720.webp"><source type="image/webp" srcset="images/responsive/project/loujian-720.webp 720w, images/responsive/project/loujian-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/loujian.jpg" data-full-src="images/responsive/project/loujian-1200.webp" alt="楼间休闲空间效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 <figure class="media rv" data-lb>
-<img src="images/project/sushe.jpg" alt="宿舍楼前广场效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/sushe-720.webp"><source type="image/webp" srcset="images/responsive/project/sushe-720.webp 720w, images/responsive/project/sushe-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/sushe.jpg" data-full-src="images/responsive/project/sushe-1200.webp" alt="宿舍楼前广场效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 <figure class="media rv" data-lb>
-<img src="images/project/wuding.jpg" alt="屋顶花园效果图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/wuding-720.webp"><source type="image/webp" srcset="images/responsive/project/wuding-720.webp 720w, images/responsive/project/wuding-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/wuding.jpg" data-full-src="images/responsive/project/wuding-1200.webp" alt="屋顶花园效果图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 </figure>
 </div>
 </div>
@@ -375,7 +388,7 @@ html{color-scheme:only light}
 <p class="lead rv">总图定下来之后，真正决定体验的是细节：脚下怎么走、四季怎么看、夜晚如何停留。</p>
 <div class="details">
 <article class="detail rv">
-<img src="images/project/zhiwu.jpg" alt="植物策略图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/zhiwu-720.webp"><source type="image/webp" srcset="images/responsive/project/zhiwu-720.webp 720w, images/responsive/project/zhiwu-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/zhiwu.jpg" data-full-src="images/responsive/project/zhiwu-1200.webp" alt="植物策略图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 <div>
 <span class="tag y">PLANTING</span>
 <h3>植物策略</h3>
@@ -383,7 +396,7 @@ html{color-scheme:only light}
 </div>
 </article>
 <article class="detail rv">
-<img src="images/project/puzhuan.jpg" alt="铺装策略图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/puzhuan-720.webp"><source type="image/webp" srcset="images/responsive/project/puzhuan-720.webp 720w, images/responsive/project/puzhuan-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/puzhuan.jpg" data-full-src="images/responsive/project/puzhuan-1200.webp" alt="铺装策略图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 <div>
 <span class="tag b">PAVING</span>
 <h3>铺装策略</h3>
@@ -391,7 +404,7 @@ html{color-scheme:only light}
 </div>
 </article>
 <article class="detail rv">
-<img src="images/project/zhaoming.jpg" alt="照明策略图" loading="lazy" width="1200" height="750">
+<picture class="responsive-picture"><source media="(max-width:600px)" type="image/webp" srcset="images/responsive/project/zhaoming-720.webp"><source type="image/webp" srcset="images/responsive/project/zhaoming-720.webp 720w, images/responsive/project/zhaoming-1200.webp 1200w" sizes="(max-width:800px) calc(100vw - 56px), 900px"><img class="responsive-image" src="images/project/zhaoming.jpg" data-full-src="images/responsive/project/zhaoming-1200.webp" alt="照明策略图" loading="lazy" fetchpriority="low" decoding="async" width="1587" height="893"></picture>
 <div>
 <span class="tag r">LIGHTING</span>
 <h3>照明策略</h3>
@@ -404,7 +417,7 @@ html{color-scheme:only light}
 </main>
 <footer class="wrap foot">
 <p>© 2026 SU JUNJIE — PAST PROJECT CASE 01</p>
-    <a class="back" href="index.html#works"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品列表</a>
+    <a class="back" href="index.html#works" data-return-home><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m10 4-4 4 4 4"></path><path d="M6 8h7"></path></svg>返回作品列表</a>
 </footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
 <button class="close lb-close" aria-label="关闭">×</button>
@@ -416,6 +429,9 @@ html{color-scheme:only light}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
 </script>
 <script>var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var canUseGsap=typeof window.gsap!=='undefined'&&typeof window.ScrollTrigger!=='undefined';if(rm||!canUseGsap){document.querySelectorAll('.rv').forEach(function(e){e.style.opacity=1;e.style.transform='none'})}else{window.gsap.registerPlugin(window.ScrollTrigger);document.querySelectorAll('.rv').forEach(function(e,i){gsap.to(e,{opacity:1,y:0,duration:.78,delay:i%3*.06,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}})});document.querySelectorAll('.titem').forEach(function(e){gsap.from(e.querySelector('.pin'),{scale:.3,rotation:-90,duration:.55,ease:'back.out(2)',scrollTrigger:{trigger:e,start:'top 74%'}})})}var lb=document.querySelector('#lb'),li=lb.querySelector('img'),cl=lb.querySelector('.close'),last;function open(el){var im=el.querySelector('img');last=el;li.src=im.src;li.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden';cl.focus()}function shut(){lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()}document.querySelectorAll('[data-lb]').forEach(function(e){e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('click',function(){open(e)});e.addEventListener('keydown',function(k){if(k.key==='Enter'||k.key===' '){k.preventDefault();open(e)}})});cl.onclick=shut;lb.onclick=function(e){if(e.target===lb)shut()};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))shut()})
+function initResponsiveImages(){var images=[].slice.call(document.querySelectorAll('img.responsive-image'));function reveal(img){var done=function(){img.classList.remove('image-pending');img.classList.add('image-ready')};if(img.complete&&img.naturalWidth){if(img.decode){img.decode().catch(function(){}).then(done)}else done()}else{img.classList.add('image-pending');img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true})}}images.forEach(reveal);var lazy=images.filter(function(img){return img.loading==='lazy'});if('IntersectionObserver'in window&&lazy.length){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.loading='eager';io.unobserve(entry.target)}})},{rootMargin:'160% 0px'});lazy.forEach(function(img){io.observe(img)})}}initResponsiveImages();
+open=function(el){var im=el.querySelector('img');last=el;li.src=im.currentSrc||im.src;li.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden';cl.focus();var full=im.getAttribute('data-full-src');if(full){var preload=new Image();preload.onload=function(){if(lb.classList.contains('open')&&last===el)li.src=full};preload.src=full}};
+document.querySelectorAll('[data-return-home]').forEach(function(link){link.addEventListener('click',function(event){var cameFromHome=false;try{cameFromHome=sessionStorage.getItem('jj-work-return-home')==='1';if(cameFromHome)sessionStorage.removeItem('jj-work-return-home')}catch(error){}if(!cameFromHome){try{cameFromHome=!!document.referrer&&new URL(document.referrer).pathname.endsWith('/index.html')}catch(error){}}if(cameFromHome&&window.history.length>1){event.preventDefault();window.history.back()}})});
 var cursor=document.getElementById('cursor-orbit');
 if(cursor&&!rm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   window.addEventListener('pointermove',function(e){cursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)'},{passive:true});

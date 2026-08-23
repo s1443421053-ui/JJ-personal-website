@@ -2296,6 +2296,12 @@ bindTapFeedback('.about-story p,.mk-step,.c-row,#skills .exp-card2,.project-entr
     var contactTop=contact.getBoundingClientRect().top+scrollReference;
     return {top:top,bottom:top+section.offsetHeight-window.innerHeight,contact:contactTop};
   }
+  function getContactHeadingTarget(contactTop){
+    var nav=document.querySelector('.nav-bar');
+    var navBottom=nav?nav.getBoundingClientRect().bottom:0;
+    var paddingTop=parseFloat(window.getComputedStyle(contact).paddingTop)||0;
+    return Math.max(0,contactTop+paddingTop-navBottom-12);
+  }
   function clearSceneClasses(){scenes.forEach(function(scene){scene.classList.remove('is-before','is-current','is-after')})}
   function setManifestoScene(index){
     if(index===current)return;
@@ -2416,7 +2422,7 @@ bindTapFeedback('.about-story p,.mk-step,.c-row,#skills .exp-card2,.project-entr
     clearTimeout(transitionTimer);
     var anchors=lockedAnchors||getAnchors();
     var start=direction>0?anchors.top:anchors.bottom;
-    var target=direction>0?anchors.contact:Math.max(0,anchors.top-window.innerHeight);
+    var target=direction>0?getContactHeadingTarget(anchors.contact):Math.max(0,anchors.top-window.innerHeight);
     phase='releasing';
     section.classList.remove('is-locked','is-after-section');
     section.classList.add('is-releasing');
